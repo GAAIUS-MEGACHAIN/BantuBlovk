@@ -1,0 +1,15 @@
+name: Feature Request
+description: Suggest a new feature
+labels: [feature]
+body:
+  - type: markdown
+    attributes:
+      value: "## Feature Description"
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What do you want to see?
+      placeholder: Describe the feature
+    validations:
+      required: true

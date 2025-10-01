@@ -1,0 +1,4 @@
+apiVersion: v2
+name: bantu-blovk-core
+version: 0.1.0
+description: Helm chart for BantuBlovk core deployment

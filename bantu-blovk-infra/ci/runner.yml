@@ -1,0 +1,17 @@
+name: Infra CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Lint manifests
+        run: yamllint manifests/
+      - name: Lint charts
+        run: helm lint charts/
+      - name: Validate deployment
+        run: kubectl apply --dry-run=client -f manifests/deployment.yaml

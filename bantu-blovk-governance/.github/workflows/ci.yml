@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          profile: minimal
+      - name: Build
+        run: cargo build --verbose
+      - name: Test
+        run: cargo test --all --verbose
+      - name: Lint
+        run: cargo clippy --all -- -D warnings
+      - name: Security Audit
+        run: cargo audit || true

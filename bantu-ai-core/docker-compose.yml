@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  core:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - RUST_LOG=info
+      - NODE_ENV=production
+    depends_on:
+      - db
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: bantu
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: bantu_core
+    ports:
+      - "5432:5432"

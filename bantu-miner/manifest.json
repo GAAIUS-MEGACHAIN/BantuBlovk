@@ -1,0 +1,13 @@
+{
+  "name": "bantu-miner",
+  "version": "0.1.0",
+  "capabilities": ["mine", "train", "inference", "checkpoint", "metrics", "serve"],
+  "endpoints": {
+    "start": "/start",
+    "status": "/status",
+    "manifest": "/manifest",
+    "artifact": "/artifact"
+  },
+  "resource_requirements": {"cpu": 4, "gpus": 1, "memory": "32Gi"},
+  "license": "Apache-2.0"
+}

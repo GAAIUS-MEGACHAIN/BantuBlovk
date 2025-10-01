@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bantu-blovk-core
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: bantu-blovk-core
+  template:
+    metadata:
+      labels:
+        app: bantu-blovk-core
+    spec:
+      containers:
+      - name: core
+        image: bantublovk/core:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: RUST_LOG
+          value: info

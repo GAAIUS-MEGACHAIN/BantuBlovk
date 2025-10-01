@@ -1,0 +1,15 @@
+{
+  "renter": "0xabc...wallet",
+  "job_id": "job-2025-0001",
+  "image": "ghcr.io/bantublovk/bantu-ai-trainer:0.1.0",
+  "manifest": "ipfs://Qm.../manifest.json",
+  "resources": {"gpus":2, "cpu":8, "memory":"64Gi"},
+  "duration_hours": 10,
+  "price_max_bbk": 5000,
+  "verification": {
+    "type": "deterministic",
+    "script": "python verify.py --seed 42 --expected-hash <hash>"
+  },
+  "payment_channel": "onchain",
+  "rental_contract": "onchain:ComputeRental:0x..."
+}

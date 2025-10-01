@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  chain:
+    build: .
+    ports:
+      - "9944:9944"
+    environment:
+      - RUST_LOG=info
+    depends_on:
+      - db
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: bantu
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: bantu_chain
+    ports:
+      - "5432:5432"
